@@ -1,6 +1,6 @@
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
-import json
+import json,os
 from ash.scanner import scan_site,ScanError
 ROOT=Path(__file__).resolve().parent.parent
 class Handler(BaseHTTPRequestHandler):
@@ -20,5 +20,6 @@ class Handler(BaseHTTPRequestHandler):
   except Exception as e: self.send_data(500,{"error":"خطای داخلی: "+str(e)})
  def log_message(self,fmt,*args): print("[HTTP] "+fmt%args)
 if __name__=="__main__":
- print("AI Security Hunter: http://127.0.0.1:8080")
- ThreadingHTTPServer(("127.0.0.1",8080),Handler).serve_forever()
+ port=int(os.environ.get("PORT","8765"))
+ print(f"AI Security Hunter: http://127.0.0.1:{port}")
+ ThreadingHTTPServer(("127.0.0.1",port),Handler).serve_forever()
