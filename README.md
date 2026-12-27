@@ -15,7 +15,7 @@ Python 3.10+, no third-party packages:
 ```bash
 python -m ash.server
 ```
-Open http://127.0.0.1:8080.
+Open http://127.0.0.1:8765.
 
 ## Tests
 ```bash
